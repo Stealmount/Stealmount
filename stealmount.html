@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StealMount — local-only AI for government and public institutions. Apna AI. Apna Data. Apni Azaadi.">
+  <title>StealMount — Apna AI. Apna Data. Apni Azaadi.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #050508;
+      --panel: #0a0c10;
+      --white: #eef6f4;
+      --muted: #7d8c88;
+      --line: #1a2220;
+      --neon: #3dffd0;
+      --neon-dim: rgba(61, 255, 208, 0.12);
+      --ember: #e86b3d;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lime { color: var(--neon); }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: Syne, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a, button { cursor: pointer; }
+    input[type="email"] { cursor: text; }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem clamp(1rem, 4vw, 3rem);
+      z-index: 50;
+      transition: background 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+    }
+    nav.is-scrolled {
+      background: rgba(10, 10, 10, 0.88);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .logo span { color: var(--neon); }
+    .nav-links {
+      display: flex;
+      gap: clamp(1rem, 3vw, 2rem);
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 238, 0.45);
+      text-decoration: none;
+      transition: color 0.25s var(--ease);
+    }
+    .nav-links a:hover { color: var(--neon); }
+    .nav-cta {
+      background: var(--neon);
+      color: var(--black) !important;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s;
+    }
+    .nav-cta:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 32px rgba(61, 255, 208, 0.35);
+    }
+
+    /* Intro — portfolio-style entry (cf. immersive motorsport sites) */
+    #siteIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(ellipse 70% 60% at 50% 80%, rgba(61, 255, 208, 0.09), #030303);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+      text-align: center;
+      transition: opacity 0.65s var(--ease), visibility 0.65s;
+    }
+    body.intro-done #siteIntro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #siteIntro .intro-brand {
+      font-size: clamp(2rem, 7vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    #siteIntro .intro-brand span { color: var(--neon); }
+    #siteIntro .intro-line {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 238, 0.38);
+    }
+    #siteIntro button {
+      margin-top: 1rem;
+      background: var(--neon);
+      color: #030308;
+      border: none;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 2.25rem;
+      border-radius: 999px;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    #siteIntro button:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 48px rgba(61, 255, 208, 0.35);
+    }
+
+    /* Full-viewport editorial hero */
+    .stage-hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(5.5rem, 14vw, 9rem) clamp(1rem, 5vw, 4rem) 4rem;
+      position: relative;
+      background: radial-gradient(ellipse 85% 55% at 50% 100%, rgba(61, 255, 208, 0.07), transparent 55%),
+        var(--black);
+    }
+    .stage-hero .eyebrow {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: enter 0.85s var(--ease) 0.05s forwards;
+    }
+    .mega-name {
+      font-size: clamp(3.2rem, 15vw, 10rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      opacity: 0;
+      animation: enter 1s var(--ease) 0.12s forwards;
+    }
+    .mega-name .lime { color: var(--neon); }
+    .mega-split {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.28em;
+      margin-top: 0.35rem;
+      font-size: clamp(1.85rem, 9vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      animation: enter 1s var(--ease) 0.22s forwards;
+    }
+    .mega-split .outline {
+      -webkit-text-stroke: 1.5px rgba(244, 244, 238, 0.5);
+      color: transparent;
+    }
+    .stage-sub {
+      margin-top: 2rem;
+      font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+      font-weight: 500;
+      max-width: 22ch;
+      line-height: 1.35;
+      opacity: 0;
+      animation: enter 0.95s var(--ease) 0.32s forwards;
+    }
+    .stage-tag {
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      max-width: 36ch;
+      line-height: 1.55;
+      opacity: 0;
+      animation: enter 0.9s var(--ease) 0.42s forwards;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 238, 0.28);
+      opacity: 0;
+      animation: enter 1s var(--ease) 0.5s forwards;
+    }
+    .scroll-hint i {
+      display: block;
+      width: 1px;
+      height: 52px;
+      background: linear-gradient(to bottom, var(--neon), transparent);
+      animation: hintPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.2; transform: scaleY(0.88); }
+      50% { opacity: 1; transform: scaleY(1.08); }
+    }
+
+    /* Horizontal filmstrip — scroll-snap row */
+    .film {
+      padding: 0 0 2.5rem;
+    }
+    .film-head {
+      padding: 0 clamp(1rem, 4vw, 3rem) 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .film-head h3 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .film-head h3 em { font-style: normal; color: var(--neon); }
+    .film-head span {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .film-strip {
+      display: flex;
+      gap: 0.85rem;
+      padding: 0 clamp(1rem, 4vw, 3rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.35rem;
+    }
+    .film-strip::-webkit-scrollbar { display: none; }
+    .film-card {
+      flex: 0 0 min(78vw, 300px);
+      scroll-snap-align: start;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+      padding: 1.35rem 1.25rem;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.4s var(--ease), transform 0.45s var(--ease);
+    }
+    .film-card:hover {
+      border-color: rgba(61, 255, 208, 0.45);
+      transform: translateY(-8px);
+    }
+    .film-card .cap {
+      font-size: 0.55rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--neon);
+    }
+    .film-card p {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-top: 0.65rem;
+    }
+    .film-card .ghost {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: rgba(244, 244, 238, 0.06);
+      line-height: 1;
+      align-self: flex-end;
+    }
+
+    .slash-head {
+      font-size: clamp(2rem, 8vw, 4.8rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.75rem;
+    }
+    .slash-head .line2 { color: var(--neon); }
+
+    .statement {
+      margin: 2.5rem clamp(1rem, 4vw, 3rem) 0;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      border-left: 3px solid var(--neon);
+      background: linear-gradient(90deg, rgba(61, 255, 208, 0.06), transparent 55%);
+      font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+      line-height: 1.45;
+      font-weight: 500;
+      color: rgba(244, 244, 238, 0.72);
+    }
+    .statement strong {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    /* Hero — dark chapter, cyan highlights (no yellow) */
+    .hero-deck {
+      min-height: 85svh;
+      padding: clamp(5rem, 12vw, 7rem) clamp(1rem, 4vw, 3rem) 2.5rem;
+      background:
+        radial-gradient(ellipse 95% 75% at 12% 0%, rgba(61, 255, 208, 0.11), transparent 52%),
+        radial-gradient(ellipse 55% 45% at 100% 100%, rgba(70, 130, 255, 0.08), transparent 50%),
+        linear-gradient(185deg, #0b1012 0%, #050608 50%, #080c0e 100%);
+      color: var(--white);
+      border-top: 1px solid rgba(61, 255, 208, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 1.5rem;
+    }
+    .hero-visual {
+      flex: 1;
+      min-height: min(38vh, 320px);
+      border-radius: 1rem;
+      overflow: hidden;
+      position: relative;
+      background: #0d1a14;
+      isolation: isolate;
+    }
+    .hero-parallax {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform 1.2s var(--ease);
+    }
+    .hero-deck:hover .hero-parallax img { transform: scale(1.06); }
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 55%);
+      pointer-events: none;
+    }
+    .hero-fallback {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(61, 255, 208, 0.18), transparent),
+        radial-gradient(circle at 20% 40%, rgba(70, 140, 255, 0.12), transparent 42%),
+        linear-gradient(165deg, #0a1218 0%, #050a0c 100%);
+    }
+    .hero-fallback span {
+      position: absolute;
+      inset: auto 8% 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(61, 255, 208, 0.5), transparent);
+      opacity: 0.6;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      color: var(--white);
+      opacity: 0;
+      transform: translateY(1.25rem);
+      animation: enter 0.9s var(--ease) 0.05s forwards;
+    }
+    .hero-copy h1 .lime { color: var(--neon); }
+    .hero-tag {
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      font-weight: 500;
+      margin-top: 0.5rem;
+      max-width: 32ch;
+      opacity: 0;
+      transform: translateY(1rem);
+      animation: enter 0.85s var(--ease) 0.18s forwards;
+      color: rgba(238, 246, 244, 0.82);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      animation: enter 0.8s var(--ease) 0.3s forwards;
+    }
+    .hero-meta small {
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      max-width: 36ch;
+      line-height: 1.5;
+      color: rgba(238, 246, 244, 0.72);
+    }
+    .hero-meta a {
+      color: var(--neon);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(61, 255, 208, 0.45);
+      font-weight: 700;
+    }
+    .hero-meta a:hover {
+      color: var(--white);
+      border-bottom-color: var(--white);
+    }
+
+    @keyframes enter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Marquee — one row, will-change only while visible */
+    .rail {
+      border-block: 1px solid var(--line);
+      background: var(--panel);
+      overflow: hidden;
+      padding: 0.85rem 0;
+    }
+    .rail-inner {
+      display: flex;
+      width: max-content;
+      gap: 2.5rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 238, 0.35);
+      animation: rail 32s linear infinite;
+      will-change: transform;
+    }
+    .rail.is-paused .rail-inner { animation-play-state: paused; }
+    @keyframes rail {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .rail-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--neon);
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .wrap {
+      padding: clamp(3.5rem, 10vw, 6rem) clamp(1rem, 4vw, 3rem);
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 800px;
+    }
+    .kicker {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .kicker::after {
+      content: "";
+      flex: 1;
+      max-width: 3rem;
+      height: 1px;
+      background: rgba(61, 255, 208, 0.35);
+    }
+    h2.section-title {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 2rem;
+    }
+    h2.section-title em {
+      font-style: normal;
+      color: var(--neon);
+    }
+
+    /* Problem — 4 columns like deck */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .pillar {
+      background: var(--black);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      min-height: 11rem;
+      transition: background 0.35s var(--ease);
+    }
+    .pillar:hover { background: var(--panel); }
+    .pillar-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(244, 244, 238, 0.25);
+      margin-bottom: 1rem;
+    }
+    .pillar h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .pillar p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Split compare */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      margin-top: 2rem;
+    }
+    .split-col {
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+    }
+    .split-col + .split-col { border-left: 1px solid var(--line); }
+    .split h3 {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: rgba(244, 244, 238, 0.4);
+    }
+    .split-col:last-child h3 { color: var(--neon); }
+    .split li {
+      list-style: none;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .split li:last-child { border-bottom: none; }
+    .split li strong {
+      display: block;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Solution steps */
+    .steps {
+      border-top: 1px solid var(--line);
+    }
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: clamp(1rem, 3vw, 2.5rem);
+      padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .step-num {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: rgba(61, 255, 208, 0.15);
+      line-height: 1;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .badge {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--neon);
+    }
+    .step h3 {
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .step p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    /* Who we serve */
+    .serve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .serve-block {
+      background: var(--black);
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+    .serve-block h4 {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 238, 0.35);
+      margin-bottom: 1rem;
+    }
+    .serve-item {
+      margin-bottom: 1.1rem;
+    }
+    .serve-item:last-child { margin-bottom: 0; }
+    .serve-item dt {
+      font-weight: 700;
+      color: var(--ember);
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+    }
+    .serve-item dd {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .thread {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .thread strong { color: var(--white); }
+
+    /* Growth cards */
+    .growth {
+      background: linear-gradient(160deg, #0c1428 0%, #06080f 55%, var(--black) 100%);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+    }
+    .growth-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 238, 0.35);
+      margin-bottom: 0.5rem;
+    }
+    .growth h2 { margin-bottom: 2rem; }
+    .growth-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .gcard {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .gcard:hover {
+      transform: translateY(-4px);
+      border-color: rgba(61, 255, 208, 0.25);
+    }
+    .gcard h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .gcard p {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .growth-foot {
+      margin-top: 1.5rem;
+      font-size: 0.72rem;
+      color: rgba(244, 244, 238, 0.35);
+      line-height: 1.5;
+    }
+
+    /* Roadmap */
+    .road {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .road-phase {
+      background: var(--black);
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+    .road-phase h3 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .road-phase .goal {
+      font-size: 0.8rem;
+      color: var(--neon);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .road-phase ul {
+      list-style: disc;
+      padding-left: 1.1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .road-phase li { margin-bottom: 0.4rem; }
+
+    /* Impact */
+    .impact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .impact-list h3 {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin: 1.25rem 0 0.5rem;
+    }
+    .impact-list h3:first-child { margin-top: 0; }
+    .impact-list ul {
+      list-style: none;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .impact-list li { margin-bottom: 0.35rem; padding-left: 0.75rem; border-left: 2px solid var(--line); }
+    .impact-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .impact-cell {
+      background: var(--black);
+      padding: 1.25rem;
+      min-height: 7rem;
+      transition: background 0.35s var(--ease);
+    }
+    .impact-cell:hover { background: var(--panel); }
+    .impact-cell .big {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--neon);
+    }
+    .impact-cell .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+    .impact-cell .sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Resources table */
+    table.res {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      border: 1px solid var(--line);
+    }
+    table.res th, table.res td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.res th {
+      background: var(--panel);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--neon);
+    }
+    table.res td { color: var(--muted); line-height: 1.5; }
+    table.res td strong { color: var(--white); }
+
+    /* Security strip */
+    .secure {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .secure h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .secure h2 span { color: var(--neon); }
+    .secure p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .secure-points {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .secure-points div {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .secure-points strong { color: var(--white); }
+
+    /* Waitlist */
+    .wait {
+      text-align: center;
+      padding-bottom: 4rem;
+    }
+    .wait h2 {
+      font-size: clamp(2.25rem, 7vw, 4rem);
+      font-weight: 800;
+      line-height: 0.95;
+      margin-bottom: 1rem;
+    }
+    .wait h2 .o {
+      -webkit-text-stroke: 1px rgba(244, 244, 238, 0.25);
+      color: transparent;
+    }
+    .wait p.sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 36ch;
+      margin: 0 auto 2rem;
+      line-height: 1.55;
+    }
+    .wait form {
+      display: flex;
+      max-width: 28rem;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wait input {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 1rem 1.25rem;
+      color: var(--white);
+      font: inherit;
+      min-width: 0;
+    }
+    .wait input::placeholder { color: rgba(244, 244, 238, 0.25); }
+    .wait input:focus { outline: none; }
+    .wait button {
+      background: var(--neon);
+      color: var(--black);
+      border: none;
+      padding: 1rem 1.35rem;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .wait .note {
+      margin-top: 1rem;
+      font-size: 0.68rem;
+      color: rgba(244, 244, 238, 0.3);
+    }
+    .success-msg {
+      display: none;
+      max-width: 28rem;
+      margin: 0 auto;
+      padding: 1.25rem;
+      border: 1px solid var(--neon);
+      border-radius: 0.75rem;
+      background: rgba(61, 255, 208, 0.06);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem clamp(1rem, 4vw, 3rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: rgba(244, 244, 238, 0.35);
+    }
+    footer .brand { font-weight: 800; color: var(--white); }
+    footer .brand span { color: var(--neon); }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 960px) {
+      .pillars { grid-template-columns: 1fr 1fr; }
+      .split, .serve-grid, .growth-cards, .road, .impact-layout, .secure { grid-template-columns: 1fr; }
+      .split-col + .split-col { border-left: none; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 560px) {
+      .pillars { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .wait form { border-radius: 0.75rem; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="siteIntro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <p class="intro-line" id="introTitle">Local intelligence · National data</p>
+    <div class="intro-brand">Steal<span>Mount</span></div>
+    <p class="intro-line">Tap to enter the landing experience</p>
+    <button type="button" id="introBtn" autofocus>Load StealMount</button>
+  </div>
+
+  <nav id="nav">
+    <a class="logo" href="#">Steal<span>Mount</span></a>
+    <div class="nav-links">
+      <a href="#problem">The gap</a>
+      <a href="#solution">Product</a>
+      <a href="#serve">Institutions</a>
+      <a href="#impact">Impact</a>
+      <a href="#waitlist" class="nav-cta">Early access</a>
+    </div>
+  </nav>
+
+  <section class="stage-hero" aria-label="Introduction">
+    <p class="eyebrow">Pilot program · India · Desktop</p>
+    <h1 class="mega-name">Steal<span class="lime">Mount</span></h1>
+    <div class="mega-split">
+      <span class="outline">LOCAL</span>
+      <span class="fill">ONLY</span>
+    </div>
+    <p class="stage-sub">Apna AI. Apna Data. Apni Azaadi.</p>
+    <p class="stage-tag">A Windows workspace for sensitive files: ask questions, summarize, extract — with models and vectors that stay on the machine you already control.</p>
+    <div class="scroll-hint"><i></i>Scroll</div>
+  </section>
+
+  <header class="hero-deck">
+    <div class="hero-visual" id="heroVisual">
+      <div class="hero-parallax" id="heroParallax">
+        <div class="hero-fallback" aria-hidden="true"><span></span><span style="top:35%;opacity:.35"></span><span style="top:55%;opacity:.2"></span></div>
+        <img src="assets/hero.jpg" alt="" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high" onerror="this.removeAttribute('src'); this.style.display='none'">
+      </div>
+    </div>
+    <div class="hero-copy">
+      <h1>Desk-ready <span class="lime">local AI</span></h1>
+      <p class="hero-tag">Built for the moment between “we need AI” and “we cannot ship bytes offshore.”</p>
+    </div>
+    <div class="hero-meta">
+      <small>Open-weights stack · permanent-delete mindset · <strong>stealmount.in</strong></small>
+      <a href="https://stealmount.in" rel="noopener noreferrer">Visit domain →</a>
+    </div>
+  </header>
+
+  <div class="rail" id="rail" aria-hidden="true">
+    <div class="rail-inner">
+      <span>100% local</span><span class="rail-dot"></span>
+      <span>Your data, your control</span><span class="rail-dot"></span>
+      <span>Permanent delete</span><span class="rail-dot"></span>
+      <span>DPDP-aware workflow</span><span class="rail-dot"></span>
+      <span>Air-gapped ready</span><span class="rail-dot"></span>
+      <span>PDF · Word · Excel · text</span><span class="rail-dot"></span>
+      <span>Tier 2/3 focus</span><span class="rail-dot"></span>
+      <span>100% local</span><span class="rail-dot"></span>
+      <span>Your data, your control</span><span class="rail-dot"></span>
+      <span>Permanent delete</span><span class="rail-dot"></span>
+      <span>DPDP-aware workflow</span><span class="rail-dot"></span>
+      <span>Air-gapped ready</span><span class="rail-dot"></span>
+      <span>PDF · Word · Excel · text</span><span class="rail-dot"></span>
+      <span>Tier 2/3 focus</span><span class="rail-dot"></span>
+      <span>100% local</span><span class="rail-dot"></span>
+      <span>Your data, your control</span><span class="rail-dot"></span>
+      <span>Permanent delete</span><span class="rail-dot"></span>
+      <span>DPDP-aware workflow</span><span class="rail-dot"></span>
+      <span>Air-gapped ready</span><span class="rail-dot"></span>
+      <span>PDF · Word · Excel · text</span><span class="rail-dot"></span>
+      <span>Tier 2/3 focus</span><span class="rail-dot"></span>
+    </div>
+  </div>
+
+  <section class="film" aria-label="What you get">
+    <div class="film-head reveal">
+      <h3>On your <em>machine</em></h3>
+      <span>Swipe · scroll row</span>
+    </div>
+    <div class="film-strip reveal">
+      <article class="film-card"><span class="cap">01 · Install</span><p>One-click Windows path — no terminal theatre.</p><span class="ghost">01</span></article>
+      <article class="film-card"><span class="cap">02 · Files</span><p>Drop PDFs, Word, Excel — index stays offline.</p><span class="ghost">02</span></article>
+      <article class="film-card"><span class="cap">03 · Chat</span><p>Ask across folders; answers cite what’s on disk.</p><span class="ghost">03</span></article>
+      <article class="film-card"><span class="cap">04 · Delete</span><p>Designed for wipe events — not silent cloud retention.</p><span class="ghost">04</span></article>
+      <article class="film-card"><span class="cap">05 · Pilot</span><p>NIC-shaped workflows: approvals, notes, grievances.</p><span class="ghost">05</span></article>
+      <article class="film-card"><span class="cap">06 · Scale</span><p>Freemium → G2G when desks trust the loop.</p><span class="ghost">06</span></article>
+    </div>
+  </section>
+
+  <p class="statement reveal">
+    <strong>Sovereign by design</strong> — the core loop keeps bytes off foreign inference paths.
+    <strong>Zero theatre</strong> on privacy: if it cannot run air-gapped, it is not the story we ship.
+    <strong>You</strong> own delete, exports, and model choice — we are building the desk, not the data landlord.
+  </p>
+
+  <section class="wrap" id="problem">
+    <div class="slash-head reveal">THE<br><span class="line2">GAP</span></div>
+    <div class="kicker reveal">India’s AI data moment</div>
+    <h2 class="section-title reveal">India has 600M+ internet users.<br><em>Zero practical control</em> over AI data.</h2>
+    <div class="pillars reveal">
+      <article class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Foreign servers, foreign laws</h3>
+        <p>Every query to mainstream cloud AI leaves the machine. Users have little say in retention, training, or jurisdiction.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>DPDP Act 2023</h3>
+        <p>Data protection is a national priority — yet most teams still lack a practical way to use AI without surrendering documents.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>63M+ SMEs exposed</h3>
+        <p>Business queries, customer data, and trade secrets routinely flow offshore without structured safeguards.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-num">04</div>
+        <h3>The spice trade lesson</h3>
+        <p>India gave the world its spices; the world took the recipe. StealMount is built so that story is not repeated with national data.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="solution">
+    <div class="slash-head reveal">THE<br><span class="line2">PRODUCT</span></div>
+    <div class="kicker reveal">The difference</div>
+    <h2 class="section-title reveal">Foreign AI sends data across borders.<br><em>StealMount sends it nowhere.</em></h2>
+    <div class="split reveal">
+      <div class="split-col">
+        <h3>Foreign AI</h3>
+        <ul>
+          <li><strong>Your data crosses borders</strong>Government and institutional data on foreign infrastructure can sit under extraterritorial access regimes — not Indian jurisdiction alone.</li>
+          <li><strong>Cloud document uploads</strong>Files attached for “analysis” can leave your security perimeter.</li>
+          <li><strong>Ongoing subscription pressure</strong>Recurring cost makes sovereign tooling inaccessible at scale.</li>
+        </ul>
+      </div>
+      <div class="split-col">
+        <h3>StealMount</h3>
+        <ul>
+          <li><strong>Air-gapped, offline-first posture</strong>Indian-made local AI path: classified material can stay on the machine.</li>
+          <li><strong>DPDP Act 2023–aligned workflow</strong>Designed around local processing and explicit delete events — not silent cloud retention.</li>
+          <li><strong>100% local file intelligence</strong>PDFs, Word, Excel, and text — processed where your files already live.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kicker reveal" style="margin-top:4rem">The solution</div>
+    <h2 class="section-title reveal"><span class="lime">100% local</span> · Your data, your control · <span class="lime">Permanent delete</span></h2>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="badges"><span class="badge">Windows</span><span class="badge">No terminal</span></div>
+          <h3>Download and install</h3>
+          <p>One-click setup. No terminal. Aim to get running in under two minutes.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="badges"><span class="badge">Local only</span></div>
+          <h3>Upload your files</h3>
+          <p>PDFs, Word, Excel, text. Parsed and indexed on-device — not uploaded “for processing.”</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="badges"><span class="badge">Chat · summarize · extract</span></div>
+          <h3>Start working</h3>
+          <p>Chat with documents, ask questions, summarize, and pull structured answers — with a permanent-delete mindset.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="serve">
+    <div class="kicker reveal">Who we serve</div>
+    <h2 class="section-title reveal">Government and public institutions that require <em>local-only AI</em></h2>
+    <div class="serve-grid reveal">
+      <div class="serve-block">
+        <h4>Primary</h4>
+        <dl>
+          <div class="serve-item"><dt>NIC</dt><dd>Internal reports and citizen data — cannot risk routine foreign-server paths.</dd></div>
+          <div class="serve-item"><dt>State governments</dt><dd>Sensitive operational documents that must not leave the building.</dd></div>
+          <div class="serve-item"><dt>Defense-adjacent offices</dt><dd>Policy drafts, grievances, and high-volume paperwork — faster with models that stay local.</dd></div>
+          <div class="serve-item"><dt>Municipal corporations</dt><dd>Operational paperwork and citizen-facing processes at city scale.</dd></div>
+          <div class="serve-item"><dt>Public sector units</dt><dd>Tenders, financial records, and internal comms — confidential by default.</dd></div>
+        </dl>
+      </div>
+      <div class="serve-block">
+        <h4>Secondary</h4>
+        <dl>
+          <div class="serve-item"><dt>Public universities</dt><dd>Research and administration without pushing records offshore.</dd></div>
+          <div class="serve-item"><dt>Public hospitals</dt><dd>Patient data and clinical documentation on-premises workflows.</dd></div>
+          <div class="serve-item"><dt>Tribunals</dt><dd>Case files and drafts processed privately on controlled machines.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="thread reveal">
+      <strong>Common thread:</strong> mountains of sensitive documents, and no safe default AI layer.
+      StealMount is built so AI can read your files and answer in context — without broadcasting them.
+      For these users, <strong>local-only AI is not a preference. It is a requirement.</strong>
+    </p>
+  </section>
+
+  <section class="wrap" id="growth">
+    <div class="growth reveal">
+      <p class="growth-sub">Growth</p>
+      <h2 class="section-title" style="margin-bottom:0">Three-phase path to <em>sustainability</em></h2>
+      <div class="growth-cards" style="margin-top:2rem">
+        <article class="gcard">
+          <h3>Free &amp; pilot</h3>
+          <p>Free for individuals and pilot government offices — prove value, build trust, tighten the product loop. Desktop app with open models; zero cost for individuals while the base grows.</p>
+        </article>
+        <article class="gcard">
+          <h3>Freemium</h3>
+          <p>Premium packs: advanced document analysis, multi-file chat, folder-level interaction, and deeper memory features — optional paid upgrades for power users and teams.</p>
+        </article>
+        <article class="gcard">
+          <h3>B2B / G2G</h3>
+          <p>White-label style deployments for departments, NIC/state footprints, PSUs, and public hospitals under support contracts — alongside Digital India, MeitY, Startup India, and community funding paths.</p>
+        </article>
+      </div>
+      <p class="growth-foot">Funding mix: Digital India, MeitY, Startup India, and open-source community funding — designed to reduce long-term dependency on a single channel.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="roadmap">
+    <div class="kicker reveal">Execution plan</div>
+    <h2 class="section-title reveal">Six months in <em>three phases</em></h2>
+    <div class="road reveal">
+      <div class="road-phase">
+        <h3>PHASE 1 · MONTH 1–2</h3>
+        <p class="goal">Build MVP</p>
+        <ul>
+          <li>Ship the Windows application.</li>
+          <li>Basic chat integrated with local file interaction.</li>
+          <li>Pilot with trusted government contacts.</li>
+        </ul>
+      </div>
+      <div class="road-phase">
+        <h3>PHASE 2 · MONTH 3–4</h3>
+        <p class="goal">Refine and expand</p>
+        <ul>
+          <li>Broaden file-format coverage.</li>
+          <li>Public beta — target 500 users.</li>
+          <li>Grants: MeitY &amp; Digital India tracks.</li>
+        </ul>
+      </div>
+      <div class="road-phase">
+        <h3>PHASE 3 · MONTH 5–6</h3>
+        <p class="goal">Scale and monetize</p>
+        <ul>
+          <li>Roll out freemium + G2G outreach.</li>
+          <li>Regional languages and multi-folder document management.</li>
+          <li>Open-source community + impact reporting.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="impact">
+    <div class="kicker reveal">Impact measurement</div>
+    <h2 class="section-title reveal">What we track — and what <em>early traction</em> looks like</h2>
+    <div class="impact-layout reveal">
+      <div class="impact-list">
+        <h3>Quantitative</h3>
+        <ul>
+          <li>Downloads, DAU/MAU, government bodies onboarded.</li>
+          <li>Cities reached — Tier 2/3 emphasis.</li>
+          <li>Data delete events and local document processing volume.</li>
+        </ul>
+        <h3>Qualitative</h3>
+        <ul>
+          <li>Reduced dependency on foreign AI defaults.</li>
+          <li>Rising AI literacy inside government offices.</li>
+          <li>Cost savings vs cloud AI subscriptions.</li>
+          <li>Contribution to India’s data-sovereignty posture.</li>
+        </ul>
+      </div>
+      <div class="impact-bento">
+        <div class="impact-cell"><div class="big">5</div><div class="lbl">Government offices</div><div class="sub">Onboarded in first 60 days</div></div>
+        <div class="impact-cell"><div class="big">50</div><div class="lbl">Individual users</div><div class="sub">Active in first 60 days</div></div>
+        <div class="impact-cell"><div class="big">Tier 2/3</div><div class="lbl">City focus</div><div class="sub">Beyond metros by design</div></div>
+        <div class="impact-cell"><div class="big">100%</div><div class="lbl">Local processing</div><div class="sub">No cloud upload required for core loop</div></div>
+        <div class="impact-cell"><div class="big">Major</div><div class="lbl">Cost savings</div><div class="sub">Vs cloud AI subscriptions</div></div>
+        <div class="impact-cell"><div class="big">↑</div><div class="lbl">AI literacy</div><div class="sub">In government offices — measured via pilots</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="resources">
+    <div class="kicker reveal">Resources required</div>
+    <h2 class="section-title reveal">Lean team, <em>near-zero</em> infra burn</h2>
+    <table class="res reveal">
+      <thead>
+        <tr><th></th><th>Human</th><th>Technical</th><th>Financial</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Team</strong></td>
+          <td>1 developer (available); 1 UI/UX designer; 2 community managers.</td>
+          <td>Dev laptop 16GB+; open-source models; domain ~₹600/yr; GitHub (free).</td>
+          <td>Phase 1: ₹2–3K; long-term G2G + grants.</td>
+        </tr>
+        <tr>
+          <td><strong>Status</strong></td>
+          <td>Developer in seat; 3 roles to recruit.</td>
+          <td>Laptop ready; most toolchain free.</td>
+          <td>Seed budget allocated; sustainable funding path.</td>
+        </tr>
+        <tr>
+          <td><strong>Notes</strong></td>
+          <td>Lean team, low burn; Hindi creator loop is critical for distribution.</td>
+          <td>Models keep marginal cost near zero; domain is the main recurring line item.</td>
+          <td>Covers ~3-month build; grants reduce dependency on paid SaaS paths.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap" id="security">
+    <div class="kicker reveal">Security &amp; sovereignty</div>
+    <div class="secure reveal">
+      <div>
+        <h2>Classified documents<br><span>never leave the machine.</span></h2>
+        <p>StealMount is positioned as practical, offline-capable document AI — aligned with how Indian institutions already think about retention, audit, and delete rights.</p>
+      </div>
+      <div class="secure-points">
+        <div><strong>Air-gapped deployments</strong> — work fully offline after setup where policy requires it.</div>
+        <div><strong>Permanent delete posture</strong> — product direction: user-triggered wipe of local conversation + index data.</div>
+        <div><strong>Jurisdiction clarity</strong> — no foreign AI operator in the critical path for document bytes.</div>
+        <div><strong>Open models</strong> — transparent weights and community inspection vs black-box APIs.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap wait" id="waitlist">
+    <div class="kicker reveal">Early access</div>
+    <h2 class="reveal">Join the <span class="lime">waitlist</span><br><span class="o">Pilot-first.</span></h2>
+    <p class="sub reveal">We are prioritising government pilots and institutional early users. One email — no funnels, no noise.</p>
+    <div id="formWrapper" class="reveal">
+      <form id="wl" onsubmit="return handleSubmit(event)">
+        <input type="email" name="email" placeholder="you@organisation.gov.in" required autocomplete="email">
+        <button type="submit">Join</button>
+      </form>
+      <p class="note">We’ll only mail you when there is a real onboarding slot.</p>
+    </div>
+    <div class="success-msg" id="successMsg" role="status">
+      <p>You’re on the list. <strong class="lime">Dhanyavaad.</strong><br><span style="font-size:0.78rem;opacity:.7">Apna AI · Apna Data · Apni Azaadi</span></p>
+    </div>
+  </section>
+
+  <footer>
+    <div><span class="brand">Steal<span>Mount</span></span> — local-only AI for public institutions.</div>
+    <div>stealmount.in · Built with open-source models under your control.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) document.body.classList.add("reduce-motion");
+
+      function dismissIntro() {
+        document.body.classList.add("intro-done");
+        var intro = document.getElementById("siteIntro");
+        if (intro) intro.setAttribute("aria-hidden", "true");
+      }
+
+      var introBtn = document.getElementById("introBtn");
+      if (introBtn) introBtn.addEventListener("click", dismissIntro);
+      document.addEventListener("keydown", function (e) {
+        if (document.body.classList.contains("intro-done")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          dismissIntro();
+        }
+      });
+      if (reduced) dismissIntro();
+
+      var nav = document.getElementById("nav");
+      function onScroll() {
+        nav.classList.toggle("is-scrolled", window.scrollY > 24);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      var rail = document.getElementById("rail");
+      if (rail && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (ents) {
+          ents.forEach(function (e) { rail.classList.toggle("is-paused", !e.isIntersecting); });
+        }, { threshold: 0 });
+        io.observe(rail);
+      }
+
+      var heroV = document.getElementById("heroVisual");
+      var heroP = document.getElementById("heroParallax");
+      if (!reduced && heroV && heroP) {
+        var ticking = false;
+        function parallax() {
+          ticking = false;
+          var r = heroV.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) return;
+          var p = 1 - (r.top + r.height * 0.5) / window.innerHeight;
+          var y = (p - 0.5) * 28;
+          heroP.style.transform = "translate3d(0," + y + "px,0) scale(1.02)";
+        }
+        window.addEventListener("scroll", function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(parallax);
+          }
+        }, { passive: true });
+        parallax();
+      }
+
+      var reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var rev = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add("visible");
+              rev.unobserve(en.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+        reveals.forEach(function (el) { rev.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("visible"); });
+      }
+    })();
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById("formWrapper").style.display = "none";
+      var m = document.getElementById("successMsg");
+      m.style.display = "block";
+      return false;
+    }
+  </script>
+</body>
+</html>
